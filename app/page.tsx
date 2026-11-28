@@ -4,7 +4,7 @@ async function getTotalContents(): Promise<number | null> {
   try {
     const response = await fetch(
       "https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new",
-      { next: { revalidate: 300 } },
+      { next: { revalidate: 300 } }
     );
 
     const total = response.headers.get("x-pagination-total-rows");
@@ -29,8 +29,8 @@ export default async function Home() {
         </p>
         {total !== null && (
           <p className="total">
-            <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos publicados
-            no TabNews.
+            <strong>{total.toLocaleString("pt-BR")}</strong> conteúdos
+            publicados no TabNews.
           </p>
         )}
         <a href="https://www.tabnews.com.br" target="_blank" rel="noreferrer">
